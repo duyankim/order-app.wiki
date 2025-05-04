@@ -30,25 +30,6 @@
 | 입력   | userId |
 | 반환   | ProductOrder |
 
-#### 📤 요청 예시
-```json
-{
-  "memberId": 1,
-  "productId": 1001,
-  "quantity": 2,
-  "address": "서울특별시 강남구 테헤란로 123"
-}
-```
-
-#### 📥 응답 예시
-```json
-{
-  "orderId": 501,
-  "status": "PENDING",
-  "createdAt": "2025-05-04T12:34:56",
-  "message": "주문이 접수되었습니다."
-}
-```
 
 ---
 
@@ -62,25 +43,6 @@
 | 입력   | orderId, paymentMethod, amount |
 | 반환   | 결제 ID, 상태, 결제 시각       |
 
-#### 📤 요청 예시
-```json
-{
-  "orderId": 501,
-  "paymentMethod": "CARD",
-  "amount": 39000
-}
-```
-
-#### 📥 응답 예시
-```json
-{
-  "paymentId": 9001,
-  "status": "COMPLETED",
-  "paidAt": "2025-05-04T12:35:45",
-  "message": "결제가 완료되었습니다."
-}
-```
-
 ---
 
 ## 🚚 Delivery Service
@@ -93,24 +55,6 @@
 | 입력   | orderId, recipient, address |
 | 반환   | 배송 ID, 상태, 예상 도착일     |
 
-#### 📤 요청 예시
-```json
-{
-  "orderId": 501,
-  "recipient": "김도연",
-  "address": "서울특별시 강남구 테헤란로 123"
-}
-```
-
-#### 📥 응답 예시
-```json
-{
-  "deliveryId": 3001,
-  "status": "PREPARING",
-  "estimatedArrival": "2025-05-06",
-  "message": "배송 준비 중입니다."
-}
-```
 
 ---
 
@@ -124,16 +68,6 @@
 | 입력   | PathVariable: id |
 | 반환   | 상품 정보         |
 
-#### 📥 응답 예시
-```json
-{
-  "productId": 1001,
-  "name": "게이밍 키보드",
-  "price": 19500,
-  "stock": 25,
-  "description": "RGB 백라이트 탑재된 기계식 키보드"
-}
-```
 
 ---
 
@@ -147,23 +81,6 @@
 | 입력   | name, email, password |
 | 반환   | 회원 ID, 메시지           |
 
-#### 📤 요청 예시
-```json
-{
-  "name": "김도연",
-  "email": "doyeon@example.com",
-  "password": "encrypted_password"
-}
-```
-
-#### 📥 응답 예시
-```json
-{
-  "memberId": 1,
-  "message": "회원 가입이 완료되었습니다."
-}
-```
-
 ---
 
 ## 🔍 Search Service
@@ -175,19 +92,3 @@
 | 설명   | 키워드 기반 상품 검색    |
 | 입력   | RequestParam: keyword |
 | 반환   | 검색된 상품 목록        |
-
-#### 📥 응답 예시
-```json
-[
-  {
-    "productId": 1001,
-    "name": "게이밍 키보드",
-    "price": 19500
-  },
-  {
-    "productId": 1002,
-    "name": "무선 키보드",
-    "price": 25900
-  }
-]
-```
