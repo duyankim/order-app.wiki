@@ -6,13 +6,29 @@
 
 ## 🛍️ Order Service
 
-### POST `/orders` - 주문 생성
+### POST `/order/start-order` - 주문 생성
 
 | 구분   | 내용                       |
 |--------|----------------------------|
 | 설명   | 새로운 주문 생성             |
-| 입력   | memberId, productId, quantity, address |
-| 반환   | 주문 ID, 상태, 생성일시        |
+| 입력   | userId, productId, count |
+| 반환   | orderId, paymentMethod, address |
+
+### POST `/order/finish-order` - 주문 완료
+
+| 구분   | 내용                       |
+|--------|----------------------------|
+| 설명   | 주문정보를 업데이트             |
+| 입력   | orderId, paymentMethodId, addressId |
+| 반환   | void |
+
+### POST `/order/users/{userId}/orders` - 주문건 조회
+
+| 구분   | 내용                       |
+|--------|----------------------------|
+| 설명   | 사용자 ID로 주문 조회             |
+| 입력   | userId |
+| 반환   | ProductOrder |
 
 #### 📤 요청 예시
 ```json
