@@ -1,6 +1,6 @@
 # 이벤트 흐름
 
-![Documentation and Implementation Level 2](https://github.com/user-attachments/assets/3a6ec409-d5e3-4ef7-90ca-4556ad34f5ca)
+![Event flow](https://github.com/user-attachments/assets/4eb1cad5-ea27-41cc-bb07-f878642b5d91)
 
 ## 이벤트 발행 패턴
 
