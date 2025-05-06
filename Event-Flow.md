@@ -1,6 +1,6 @@
 # 이벤트 흐름
 
-![Event flow](https://github.com/user-attachments/assets/4eb1cad5-ea27-41cc-bb07-f878642b5d91)
+![Event flow (1)](https://github.com/user-attachments/assets/b5a9befb-7d6a-401a-a376-5fd38567dd29)
 
 ```mermaid
 sequenceDiagram
