@@ -1,6 +1,6 @@
 # 📘 API 명세서 (EDA 기반 이커머스 프로젝트)
 
-서비스별 REST API 엔드포인트와 요청/응답 예시를 정리했습니다.
+서비스별 REST API 엔드포인트와 요청/반환 예시입니다.
 
 ---
 
@@ -11,15 +11,15 @@
 | 구분   | 내용                       |
 |--------|----------------------------|
 | 설명   | 새로운 주문 생성             |
-| 입력   | userId, productId, count |
-| 반환   | orderId, paymentMethod, address |
+| 입력   | StartOrderDto (userId, productId, count) |
+| 반환   | StartOrderResponseDto (orderId, paymentMethod, address) |
 
 ### POST `/order/finish-order` - 주문 완료
 
 | 구분   | 내용                       |
 |--------|----------------------------|
 | 설명   | 주문정보를 업데이트             |
-| 입력   | orderId, paymentMethodId, addressId |
+| 입력   | FinishOrderDto (orderId, paymentMethodId, addressId) |
 | 반환   | void |
 
 ### POST `/order/users/{userId}/orders` - 주문건 조회
@@ -28,8 +28,15 @@
 |--------|----------------------------|
 | 설명   | 사용자 ID로 주문 조회             |
 | 입력   | userId |
-| 반환   | ProductOrder |
+| 반환   | List<ProductOrder> (orderId, userId, productId, count, orderStatus, paymentId, deliveryId)|
 
+### POST `/order/orders/{orderId}` - 주문건 조회
+
+| 구분   | 내용                       |
+|--------|----------------------------|
+| 설명   | 주문 ID로 주문 조회             |
+| 입력   | orderId |
+| 반환   | ProductOrderDetailDto (orderId, userId, productId, count, orderStatus, paymentId, deliveryId, paymentStatus, deliveryStatus) |
 
 ---
 
