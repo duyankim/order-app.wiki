@@ -44,7 +44,7 @@
 
 ## 💳 Payment Service
 
-역할: 결제 처리와 관련된 작업을 한다.
+역할: 결제 처리와 관련된 작업
 
 ### POST `/payments/methods` - 결제 수단 등록
 
