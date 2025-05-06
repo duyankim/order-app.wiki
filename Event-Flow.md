@@ -2,6 +2,28 @@
 
 ![Event flow](https://github.com/user-attachments/assets/4eb1cad5-ea27-41cc-bb07-f878642b5d91)
 
+```mermaid
+sequenceDiagram
+participant Client
+participant Order
+participant Payment
+participant Delivery
+participant Catalog
+
+Client->>Order: 주문 요청(상품 정보)
+Order->>Payment: 결제 수단 조회
+Payment-->>Order: 결제 수단 정보
+Order->>Delivery: 배송지 조회
+Delivery-->>Order: 배송지 정보
+Order->>Payment: 결제 요청 (결제 수단, orderId)
+Payment-->>Order: 결제 처리 결과
+Order->>Delivery: 배송 요청 (orderId, 배송지 ID)
+Delivery-->>Order: 배송 요청 결과
+Order->>Catalog: 재고 수량 감소
+Catalog-->>Order: 재고 수량 변경 응답
+Order-->>Client: 주문 처리 결과
+```
+
 ## 이벤트 발행 패턴
 
 ![Event flow](https://github.com/user-attachments/assets/4fd71306-ba9b-4599-b338-98f2615d77aa)
