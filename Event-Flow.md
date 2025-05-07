@@ -24,6 +24,45 @@ Catalog-->>Order: 재고 수량 변경 응답
 Order-->>Client: 주문 처리 결과
 ```
 
+---
+
+## 이벤트 구조
+### Catalog → Search
+
+이벤트 이름 | 설명 | 필드
+-- | -- | --
+ProductCreated | 상품이 새로 등록됨 | productId, tags
+ProductDeleted | 상품이 삭제됨 | productId, tags
+
+### Order → Payment
+
+이벤트 이름 | 설명 | 필드
+-- | -- | --
+PaymentRequested | 주문에 대한 결제 요청 | orderId, userId, amountKRW, paymentMethodId
+
+### Payment → Order
+
+이벤트 이름 | 설명 | 필드
+-- | -- | --
+PaymentCompleted | 결제 완료됨 | orderId, paymentId, paymentStatus
+
+
+### Order → Delivery
+
+이벤트 이름 | 설명 | 필드
+-- | -- | --
+DeliveryRequested | 배송 시작 요청 | orderId, productName, productCount, address
+
+
+### Delivery → Order
+
+이벤트 이름 | 설명 | 필드
+-- | -- | --
+DeliveryStatusChanged | 배송 상태가 변경됨 | orderId, deliveryId, deliveryStatus
+
+
+---
+
 ## 이벤트 발행 패턴
 
 ![Event flow](https://github.com/user-attachments/assets/4fd71306-ba9b-4599-b338-98f2615d77aa)
