@@ -5,21 +5,12 @@
 ```mermaid
 sequenceDiagram
     participant C as Customer
-    participant S as Search
-    participant R as Redis
-    participant Cat as Catalog
     participant O as Order
     participant P as Payment
     participant PG as External PG Adapter
     participant EB as Event Broker
     participant D as Delivery
     participant DA as External Delivery Adapter
-
-    C->>S: 검색 요청
-    S->>R: 캐시 조회
-    alt Cache Miss
-        S->>Cat: Catalog 조회
-    end
 
     C->>O: 상품 주문
     O->>P: 결제 요청 이벤트 전송 (Kafka) 💥
