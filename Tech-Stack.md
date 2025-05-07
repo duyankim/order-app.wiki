@@ -39,11 +39,11 @@
 #### 💾 **데이터베이스**
 
 * **MySQL**
-  - MySQL을 사용하는 이유: 트랜잭션을 강력하게 보장하는 InnoDB 스토리지 엔진, MVCC (다중 버전 동시성 제어) 제공
-* **Redis**
-  - Redis를 사용하는 이유 (In-memory Key-Value Store): 매우 빠른 속도, TTL 지원, expiring key로 임시 데이터 캐시가 가능하다.
-* **Cassandra**
-  - Cassandra를 사용하는 이유 (분산형 NoSQL, Column-Family DB): 상품은 Write-heavy 시스템이고, append-only 구조라 적합하다. 분산환경에 강하고 노드 수평 확장에 용이하다.
+  - 사용 이유: 트랜잭션을 강력하게 보장하는 InnoDB 스토리지 엔진, MVCC (다중 버전 동시성 제어) 제공
+* **Redis** (In-memory Key-Value Store)
+  - 사용 이유 : 매우 빠른 속도, TTL 지원, expiring key로 임시 데이터 캐시가 가능하다.
+* **Cassandra** (분산형 NoSQL, Column-Family DB)
+  - 사용 이유 : 상품은 Write-heavy 시스템이고, append-only 구조라 적합하다. 분산환경에 강하고 노드 수평 확장에 용이하다.
 
 
 #### 💡 **개발 언어 및 버전**
