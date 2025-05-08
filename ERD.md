@@ -15,7 +15,7 @@ erDiagram
         String description
         Long price
         Long stockCount
-        List<String> tags
+        List`<String>` tags
     }
 
     SellerProduct {
