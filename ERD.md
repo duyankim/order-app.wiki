@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
     %% Member Service
     UserEntity {
@@ -78,3 +79,4 @@ erDiagram
     ProductOrder ||--|| Delivery : "has"
     
     Payment ||--|| PaymentMethod : "uses"
+```
